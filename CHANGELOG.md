@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.2] - 2026-05-25
+
+### Changed
+- Refreshed the repository and Marketplace preview image.
+- Simplified the README to keep the published page focused on Marketplace-facing usage.
+- Updated the package script to route through `package:vsix` while preserving the bundled build required for preview highlighting.
+
 ## [1.7.1] - 2026-05-25
 
 ### Added

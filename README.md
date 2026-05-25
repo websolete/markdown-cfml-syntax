@@ -48,25 +48,6 @@ Install from the Marketplace:
 code --install-extension EdgeInformation.markdown-cfml-syntax
 ```
 
-Or build and install locally:
-
-```bash
-npm install
-npm run package
-code --install-extension markdown-cfml-syntax-<version>.vsix
-```
-
-## Demo File
-
-For a quick repo-level sample similar to the sibling dump extensions, open [demo-preview.sample.md](demo-preview.sample.md) and preview it in VS Code.
-
-## Development
-
-```bash
-npm install
-npm run compile
-npm run package
-```
 
 ## License
 
