@@ -2,6 +2,8 @@
 
 Markdown CFML Syntax adds CFML and ColdFusion highlighting to fenced Markdown code blocks in both the editor and Markdown preview.
 
+![Markdown CFML Syntax preview](images/preview.png)
+
 ## Features
 
 - Highlights CFML fences in the Markdown editor through TextMate grammar injection
