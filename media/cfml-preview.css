@@ -1,0 +1,416 @@
+/* CFML Syntax Highlighting Styles for Markdown Preview - v1.6.1 Updated */
+
+/* Base code block styling */
+.cfml-code-block {
+    background-color: #f8f8f8;
+    border: 1px solid #e1e4e8;
+    border-radius: 6px;
+    padding: 16px;
+    overflow: auto;
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+    font-size: 85%;
+    line-height: 1.45;
+}
+
+/* Dark theme support */
+body[data-vscode-theme-kind="vscode-dark"] .cfml-code-block,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-code-block {
+    background-color: #161b22;
+    border-color: #30363d;
+    color: #e6edf3;
+}
+
+/* Enhanced Highlight.js CFML syntax highlighting with professional VS Code-style colors */
+
+/* Keywords - Blue like VS Code */
+.hljs-keyword {
+    color: #569cd6;  /* VS Code blue for keywords like component, function, if, else */
+    font-weight: 600;
+}
+
+/* Literals - Blue like VS Code */
+.hljs-literal {
+    color: #569cd6;  /* Blue for boolean literals (true, false, yes, no) */
+    font-weight: 600;
+}
+
+/* Variables - Light blue like VS Code */
+.hljs-variable {
+    color: #9cdcfe;  /* Light blue for variables */
+    font-weight: normal;
+}
+
+/* Built-in functions - Teal like VS Code */
+.hljs-built_in {
+    color: #4ec9b0;  /* VS Code teal for built-in functions */
+    font-weight: 600;
+}
+
+/* User-defined functions/methods - Yellow like VS Code */
+.hljs-method {
+    color: #dcdcaa;  /* VS Code yellow for user-defined functions */
+    font-weight: 600;
+}
+
+.hljs-type {
+    color: #4ec9b0;  /* Teal like VS Code editor for types */
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* Tags and markup - Blue like VS Code editor */
+.hljs-tag {
+    color: #569cd6;  /* Blue like VS Code editor */
+    font-weight: 500;
+}
+
+.hljs-name {
+    color: #569cd6;  /* Blue like VS Code editor */
+    font-weight: 500;
+}
+
+/* Attributes and properties - Light blue like VS Code editor */
+.hljs-attr {
+    color: #9cdcfe;  /* Light blue like VS Code editor */
+    font-weight: 400;
+}
+
+.hljs-attribute {
+    color: #9cdcfe;  /* Light blue like VS Code editor */
+    font-weight: 400;
+}
+
+/* Strings and content - Green like VS Code editor */
+.hljs-string {
+    color: #ce9178;  /* Orange-brown like VS Code strings */
+}
+
+.hljs-comment {
+    color: #6a9955;  /* Green like VS Code comments */
+    font-style: italic;
+}
+
+.hljs-number {
+    color: #b5cea8;  /* Light green for numbers like VS Code */
+    font-weight: 500;
+}
+
+/* Functions - differentiated by type - Yellow like VS Code editor */
+
+.hljs-title\.function {
+    color: #dcdcaa;  /* Yellow like VS Code user functions */
+    font-weight: 500;
+}
+
+.hljs-function {
+    color: #569cd6;  /* Blue for function keyword */
+    font-weight: 600;
+}
+
+/* Variables and scopes - Light blue like VS Code editor */
+.hljs-variable {
+    color: #9cdcfe;  /* Light blue like VS Code variables */
+    font-weight: 500;
+}
+
+.hljs-params {
+    color: #9cdcfe;  /* Light blue like VS Code parameters */
+    font-style: italic;
+}
+
+/* CFML template variables (hash expressions) - Enhanced like editor */
+.hljs-template-variable {
+    color: #9cdcfe;  /* Light blue like VS Code variables */
+    background-color: rgba(156, 220, 254, 0.15);  /* Light blue background highlight */
+    font-weight: 500;
+    padding: 1px 2px;
+    border-radius: 2px;
+}
+
+/* Operators and punctuation - White/light gray like VS Code */
+.hljs-operator {
+    color: #d4d4d4;  /* Light gray for operators like VS Code */
+    font-weight: 500;
+}
+
+.hljs-punctuation {
+    color: #d4d4d4;  /* Light gray for punctuation like VS Code */
+}
+
+/* Special constructs */
+.hljs-meta {
+    color: #569cd6;  /* Blue for meta like VS Code */
+    font-style: italic;
+}
+
+.hljs-selector-tag {
+    color: #569cd6;  /* Blue for selector tags */
+    font-weight: 500;
+}
+
+.hljs-selector-id {
+    color: #d7ba7d;  /* Yellow-brown for IDs */
+    font-weight: 600;
+}
+
+.hljs-selector-class {
+    color: #d7ba7d;  /* Yellow-brown for classes */
+    font-weight: 500;
+}
+
+/* Component and class definitions - Teal like VS Code editor */
+.hljs-class {
+    color: #4ec9b0;  /* Teal like VS Code classes */
+    font-weight: 600;
+}
+
+.hljs-title\.class {
+    color: #4ec9b0;  /* Teal for class titles */
+    font-weight: 600;
+    font-style: italic;
+}
+
+/* Function definitions and structure */
+.hljs-function {
+    color: #569cd6;  /* Blue for function keyword */
+    font-weight: 600;
+}
+
+/* Legacy CFML class support */
+.cfml-keyword {
+    color: #569cd6;  /* Blue for keywords */
+    font-weight: 600;
+}
+
+.cfml-tag {
+    color: #569cd6;  /* Blue for tags */
+    font-weight: 500;
+}
+
+.cfml-attribute {
+    color: #9cdcfe;  /* Light blue for attributes */
+}
+
+.cfml-string {
+    color: #ce9178;  /* Orange-brown for strings */
+}
+
+.cfml-comment {
+    color: #6a9955;  /* Green for comments */
+    font-style: italic;
+}
+
+.cfml-number {
+    color: #b5cea8;  /* Light green for numbers */
+    font-weight: 500;
+}
+
+.cfml-function {
+    color: #dcdcaa;  /* Yellow for functions */
+    font-weight: 600;
+}
+
+.cfml-variable {
+    color: #9cdcfe;  /* Light blue for variables */
+    font-weight: 500;
+}
+
+.cfml-operator {
+    color: #d4d4d4;  /* Light gray for operators */
+    font-weight: 500;
+}
+
+.cfml-punctuation {
+    color: #d4d4d4;  /* Light gray for punctuation */
+}
+
+/* Dark theme colors for enhanced highlight.js classes */
+body[data-vscode-theme-kind="vscode-dark"] .hljs-keyword,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-keyword {
+    color: #569cd6;  /* Blue for keywords in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-type,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-type {
+    color: #4ec9b0;  /* Teal for types in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-literal,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-literal {
+    color: #569cd6;  /* Blue for literals in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-tag,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-tag {
+    color: #569cd6;  /* Blue for tags in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-name,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-name {
+    color: #569cd6;  /* Blue for names in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-attr,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-attr {
+    color: #9cdcfe;  /* Light blue for attributes in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-attribute,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-attribute {
+    color: #9cdcfe;  /* Light blue for attributes in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-string,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-string {
+    color: #ce9178;  /* Orange-brown for strings in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-comment,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-comment {
+    color: #6a9955;  /* Green for comments in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-number,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-number {
+    color: #b5cea8;  /* Light green for numbers in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-built_in,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-built_in {
+    color: #4ec9b0;  /* Teal for built-ins in dark theme (same as light theme) */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-method,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-method {
+    color: #dcdcaa;  /* Yellow for user-defined functions in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-title\.function,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-title\.function {
+    color: #dcdcaa;  /* Yellow for functions in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-function,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-function {
+    color: #569cd6;  /* Blue for function keyword in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-variable,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-variable {
+    color: #9cdcfe;  /* Light blue for variables in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-params,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-params {
+    color: #9cdcfe;  /* Light blue for parameters in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-template-variable,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-template-variable {
+    color: #9cdcfe;  /* Light blue for template variables in dark theme */
+    background-color: rgba(156, 220, 254, 0.1);
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-operator,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-operator {
+    color: #d4d4d4;  /* Light gray for operators in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-punctuation,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-punctuation {
+    color: #d4d4d4;  /* Light gray for punctuation in dark theme */
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-meta,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-meta {
+    color: #8b949e;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-selector-tag,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-selector-tag {
+    color: #7ee787;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-selector-id,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-selector-id {
+    color: #d2a8ff;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-selector-class,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-selector-class {
+    color: #d2a8ff;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-class,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-class {
+    color: #ff7b72;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .hljs-title\.class,
+body[data-vscode-theme-kind="vscode-high-contrast"] .hljs-title\.class {
+    color: #7ee787;
+}
+
+/* Dark theme colors for legacy CFML classes */
+body[data-vscode-theme-kind="vscode-dark"] .cfml-keyword,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-keyword {
+    color: #ff7b72;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .cfml-tag,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-tag {
+    color: #7ee787;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .cfml-attribute,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-attribute {
+    color: #d2a8ff;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .cfml-string,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-string {
+    color: #a5d6ff;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .cfml-comment,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-comment {
+    color: #8b949e;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .cfml-number,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-number {
+    color: #79c0ff;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .cfml-function,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-function {
+    color: #d2a8ff;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .cfml-variable,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-variable {
+    color: #ffa657;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .cfml-operator,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-operator {
+    color: #ff7b72;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .cfml-punctuation,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-punctuation {
+    color: #8b949e;
+}
+
+/* Line numbers support */
+.cfml-code-block .line-number {
+    color: #586069;
+    margin-right: 16px;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+body[data-vscode-theme-kind="vscode-dark"] .cfml-code-block .line-number,
+body[data-vscode-theme-kind="vscode-high-contrast"] .cfml-code-block .line-number {
+    color: #6e7681;
+}

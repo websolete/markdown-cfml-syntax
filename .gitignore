@@ -1,0 +1,11 @@
+node_modules/
+out/
+*.vsix
+.vscode-test/
+.nyc_output/
+coverage/
+.copirate/
+.vscode/
+.github/*
+!.github/workflows/
+!.github/workflows/**

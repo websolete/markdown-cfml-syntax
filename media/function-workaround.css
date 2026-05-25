@@ -1,0 +1,22 @@
+/* CFML Function Call Highlighting Workaround */
+
+/* This injects styles that target common function call patterns in CFML code */
+
+/* Target function calls in code blocks */
+pre.cfml-code-block span.hljs-title.function,
+.markdown-body pre code.language-cfml span.hljs-title.function {
+    color: #ff0000 !important; /* Bright red for debugging */
+    background-color: #ffff00 !important; /* Yellow background for debugging */
+    font-weight: 600;
+}
+
+/* Force styling for specific function names we know appear in our code */
+.markdown-body pre code.language-cfml span:has(span:contains("test(")),
+.markdown-body pre code.language-cfml span:has(span:contains("getName(")),
+.markdown-body pre code.language-cfml span:has(span:contains("init(")),
+.markdown-body pre code.language-cfml span:has(span:contains("len(")),
+.markdown-body pre code.language-cfml span:has(span:contains("processArguments(")) {
+    color: #ff0000 !important; /* Bright red for debugging */
+    background-color: #ffff00 !important; /* Yellow background for debugging */
+    font-weight: 600;
+}

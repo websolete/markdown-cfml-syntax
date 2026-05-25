@@ -1,0 +1,80 @@
+{
+    "name": "markdown-cfml-syntax",
+    "publisher": "EdgeInformation",
+    "displayName": "Markdown CFML Syntax",
+    "description": "Adds CFML/ColdFusion syntax highlighting to Markdown code blocks in the editor and preview.",
+    "author": {
+        "name": "Kevin Miller"
+    },
+    "license": "MIT",
+    "version": "1.7.1",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/websolete/markdown-cfml-syntax.git"
+    },
+    "homepage": "https://github.com/websolete/markdown-cfml-syntax#readme",
+    "bugs": {
+        "url": "https://github.com/websolete/markdown-cfml-syntax/issues"
+    },
+    "icon": "images/icon.png",
+    "galleryBanner": {
+        "color": "#17324d",
+        "theme": "dark"
+    },
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "markdown": "github",
+    "pricing": "Free",
+    "extensionKind": [
+        "ui"
+    ],
+    "main": "./out/extension.js",
+    "activationEvents": [
+        "onLanguage:markdown"
+    ],
+    "categories": [
+        "Programming Languages",
+        "Other"
+    ],
+    "keywords": [
+        "cfml",
+        "coldfusion",
+        "cfscript",
+        "markdown",
+        "syntax",
+        "highlighting",
+        "code-blocks"
+    ],
+    "contributes": {
+        "grammars": [
+            {
+                "scopeName": "markdown.cfml.codeblock",
+                "path": "./syntaxes/markdown-cfml.json",
+                "injectTo": [
+                    "text.html.markdown"
+                ]
+            }
+        ],
+        "markdown.markdownItPlugins": true,
+        "markdown.previewStyles": [
+            "./media/cfml-preview.css"
+        ]
+    },
+    "scripts": {
+        "vscode:prepublish": "npm run compile",
+        "compile": "node -e \"require('fs').rmSync('out', { recursive: true, force: true })\" && tsc -p ./ --noEmit && esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=out/extension.js",
+        "watch": "tsc -watch -p ./ --noEmit",
+        "pretest": "npm run compile",
+        "package": "npm run compile && vsce package",
+        "package:vsix": "vsce package"
+    },
+    "devDependencies": {
+        "@types/node": "^20.0.0",
+        "@types/vscode": "^1.85.0",
+        "@vscode/vsce": "^3.9.1",
+        "esbuild": "^0.20.2",
+        "highlight.js": "^11.11.1",
+        "typescript": "^5.3.0"
+    }
+}
