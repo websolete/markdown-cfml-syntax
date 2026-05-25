@@ -58,8 +58,6 @@ code --install-extension markdown-cfml-syntax-<version>.vsix
 
 For a quick repo-level sample similar to the sibling dump extensions, open [demo-preview.sample.md](demo-preview.sample.md) and preview it in VS Code.
 
-More exhaustive manual validation fixtures live under [fixtures/markdown-preview/README.md](fixtures/markdown-preview/README.md).
-
 ## Development
 
 ```bash
