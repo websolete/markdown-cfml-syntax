@@ -82,50 +82,163 @@ export function cfmlLanguage(hljs: HLJSApi): Language {
         'local', 'static'
     ];
 
+    const CFML_WORD_OPERATORS = [
+        'eq', 'neq', 'gt', 'gte', 'ge', 'lt', 'lte', 'le',
+        'contains', 'does\\s+not\\s+contain', 'is', 'is\\s+not',
+        'and', 'or', 'xor', 'not', 'mod'
+    ];
+
+    const CFML_IDENTIFIER_CONTEXT_OPERATORS = [
+        'eq', 'neq', 'gt', 'gte', 'ge', 'lt', 'lte', 'le',
+        'contains', 'does', 'is', 'and', 'or', 'xor', 'not', 'mod'
+    ];
+
+    const TEMPLATE_VARIABLE_MODE = {
+        className: 'template-variable',
+        begin: '#',
+        end: '#',
+        relevance: 8
+    };
+
+    const BUILT_IN_FUNCTION_MODE = {
+        className: 'built_in',
+        begin: '\\b(?:' + CFML_BUILT_INS.join('|') + ')(?=\\s*\\()',
+        relevance: 25
+    };
+
+    const METHOD_MODE = {
+        className: 'method',
+        begin: '\\b[a-zA-Z_][a-zA-Z0-9_]*(?=\\s*\\()',
+        relevance: 20
+    };
+
+    const KEYWORD_MODE = {
+        className: 'keyword',
+        begin: '\\b(?:' + CFML_KEYWORDS.join('|') + ')\\b',
+        relevance: 15
+    };
+
+    const TYPE_MODE = {
+        className: 'type',
+        begin: '\\b(?:' + CFML_TYPES.join('|') + ')\\b',
+        relevance: 12
+    };
+
+    const LITERAL_MODE = {
+        className: 'literal',
+        begin: '\\b(?:' + CFML_LITERALS.join('|') + ')\\b',
+        relevance: 12
+    };
+
+    const WORD_OPERATOR_MODE = {
+        className: 'operator',
+        begin: '\\b(?:' + CFML_WORD_OPERATORS.join('|') + ')\\b',
+        relevance: 10
+    };
+
+    const SCOPED_VARIABLE_MODE = {
+        className: 'variable',
+        begin: '\\b(?:' + CFML_SCOPES.join('|') + ')\\.[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*\\b',
+        relevance: 8
+    };
+
+    const DOUBLE_QUOTED_STRING_MODE = {
+        className: 'string',
+        begin: '"',
+        end: '"',
+        contains: [
+            hljs.BACKSLASH_ESCAPE,
+            TEMPLATE_VARIABLE_MODE
+        ]
+    };
+
+    const SINGLE_QUOTED_STRING_MODE = {
+        className: 'string',
+        begin: "'",
+        end: "'",
+        contains: [
+            hljs.BACKSLASH_ESCAPE,
+            TEMPLATE_VARIABLE_MODE
+        ]
+    };
+
+    const TAG_ATTRIBUTE_MODE = {
+        className: 'attr',
+        begin: '\\b[a-zA-Z_:][-a-zA-Z0-9_:.]*(?=\\s*=)',
+        relevance: 5
+    };
+
+    const GENERAL_VARIABLE_PATTERN =
+        '\\b(?!(?:' + CFML_KEYWORDS.concat(CFML_TYPES, CFML_LITERALS).join('|') + ')\\b)' +
+        '[a-zA-Z_][a-zA-Z0-9_]*\\b(?=\\s*(?:[=)\\]}]|\\b(?:' + CFML_IDENTIFIER_CONTEXT_OPERATORS.join('|') + ')\\b|[-+*/%&|!]))';
+
+    const SYMBOL_OPERATOR_MODE = {
+        className: 'operator',
+        begin: '[-+*/%=&|!]+'
+    };
+
+    const MARKUP_TAG_MODE = {
+        className: 'tag',
+        begin: '</?[a-zA-Z][a-zA-Z0-9:_-]*',
+        end: '/?>',
+        relevance: 15,
+        contains: [
+            TAG_ATTRIBUTE_MODE,
+            DOUBLE_QUOTED_STRING_MODE,
+            SINGLE_QUOTED_STRING_MODE,
+            TEMPLATE_VARIABLE_MODE,
+            BUILT_IN_FUNCTION_MODE,
+            METHOD_MODE,
+            KEYWORD_MODE,
+            TYPE_MODE,
+            LITERAL_MODE,
+            SCOPED_VARIABLE_MODE,
+            WORD_OPERATOR_MODE,
+            hljs.NUMBER_MODE,
+            SYMBOL_OPERATOR_MODE,
+            {
+                className: 'variable',
+                begin: GENERAL_VARIABLE_PATTERN,
+                relevance: 0
+            }
+        ]
+    };
+
+    const GENERAL_VARIABLE_MODE = {
+        className: 'variable',
+        begin: GENERAL_VARIABLE_PATTERN,
+        relevance: 0
+    };
+
     return {
         name: 'cfml',
         aliases: ['cfml', 'coldfusion', 'cfc', 'cfm', 'cf'],
         case_insensitive: true,
         contains: [
-            // Built-in function calls (MUST come first to override general function calls)
-            {
-                className: 'built_in',
-                begin: '\\b(?:' + CFML_BUILT_INS.join('|') + ')(?=\\s*\\()',
-                relevance: 25
-            },
-
-            // General function calls (using custom 'method' class)
-            {
-                className: 'method',
-                begin: '\\b[a-zA-Z_][a-zA-Z0-9_]*(?=\\s*\\()',
-                relevance: 20
-            },
-
-            // Keywords (after function calls to avoid conflicts)
-            {
-                className: 'keyword',
-                begin: '\\b(?:' + CFML_KEYWORDS.join('|') + ')\\b',
-                relevance: 15
-            },
-
-            // High priority: Types and literals
-            {
-                className: 'type',
-                begin: '\\b(?:' + CFML_TYPES.join('|') + ')\\b',
-                relevance: 12
-            },
-            {
-                className: 'literal',
-                begin: '\\b(?:' + CFML_LITERALS.join('|') + ')\\b',
-                relevance: 12
-            },
-
             // CFML Comments
             hljs.COMMENT('<!---', '--->', {
                 relevance: 10
             }),
             hljs.C_LINE_COMMENT_MODE,
             hljs.C_BLOCK_COMMENT_MODE,
+
+            // Raw CFML interpolation in tag output and legacy template text
+            TEMPLATE_VARIABLE_MODE,
+
+            // Tag-based CFML and mixed legacy markup
+            MARKUP_TAG_MODE,
+
+            // Built-in function calls (MUST come first to override general function calls)
+            BUILT_IN_FUNCTION_MODE,
+
+            // General function calls (using custom 'method' class)
+            METHOD_MODE,
+
+            // Keywords, types, literals, and word operators
+            KEYWORD_MODE,
+            TYPE_MODE,
+            LITERAL_MODE,
+            WORD_OPERATOR_MODE,
 
             // Function definitions
             {
@@ -144,41 +257,11 @@ export function cfmlLanguage(hljs: HLJSApi): Language {
             },
 
             // Scoped variables
-            {
-                className: 'variable',
-                begin: '\\b(?:' + CFML_SCOPES.join('|') + ')\\.[a-zA-Z_][a-zA-Z0-9_]*(?:\\.[a-zA-Z_][a-zA-Z0-9_]*)*\\b',
-                relevance: 8
-            },
+            SCOPED_VARIABLE_MODE,
 
             // Strings with interpolation support
-            {
-                className: 'string',
-                begin: '"',
-                end: '"',
-                contains: [
-                    hljs.BACKSLASH_ESCAPE,
-                    {
-                        className: 'template-variable',
-                        begin: '#',
-                        end: '#',
-                        relevance: 8
-                    }
-                ]
-            },
-            {
-                className: 'string',
-                begin: "'",
-                end: "'",
-                contains: [
-                    hljs.BACKSLASH_ESCAPE,
-                    {
-                        className: 'template-variable',
-                        begin: '#',
-                        end: '#',
-                        relevance: 8
-                    }
-                ]
-            },
+            DOUBLE_QUOTED_STRING_MODE,
+            SINGLE_QUOTED_STRING_MODE,
 
             // Numbers
             hljs.NUMBER_MODE,
@@ -205,11 +288,7 @@ export function cfmlLanguage(hljs: HLJSApi): Language {
             },
 
             // General variables (lowest priority, with proper exclusions)
-            {
-                className: 'variable',
-                begin: '\\b(?!(?:' + CFML_KEYWORDS.concat(CFML_TYPES, CFML_LITERALS).join('|') + ')\\b)[a-zA-Z_][a-zA-Z0-9_]*\\b(?!\\s*\\()',
-                relevance: 0
-            }
+            GENERAL_VARIABLE_MODE
         ]
     };
 }
